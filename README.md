@@ -10,6 +10,7 @@ A clean, professional framework for transforming ordinary differential equation 
 - **Custom Model Support**: Easy integration of your own ODE systems
 - **Flexible Observations/Actions**: Configure which model parameters become RL observations and actions
 - **Parameter History Tracking**: Automatic logging for visualization and analysis
+- **Built-in Plotting**: Simple visualization of parameter evolution with `plot_parameter_history()`
 - **Integrated ODE Solving**: Built-in numerical integration using scipy with configurable methods
 
 ## Quick Start
@@ -42,10 +43,7 @@ for step in range(20):
     if done: break
 
 # Visualize results
-import matplotlib.pyplot as plt
-times = np.arange(len(env.model_parameter_history['Nc'])) * 0.1
-plt.plot(times, env.model_parameter_history['Nc'], label='Product C')
-plt.show()
+env.plot_parameter_history([['Nc'], ['vai', 'vbi', 'vci']])
 ```
 
 ## Installation
@@ -115,6 +113,7 @@ Main environment class for wrapping ODE models:
 - `integration_method`: Scipy method - 'RK45', 'RK23', 'Radau', 'BDF', 'LSODA' (default: 'RK45')
 - `observation_variables`: List of parameter names to include in observations (default: uses state vector)
 - `action_variables`: List of parameter names that actions will modify (default: no actions)
+- `plot_parameter_history(parameter_lists)`: Plot parameter evolution over time, grouped by lists
 
 ### Built-in Models
 
@@ -164,6 +163,9 @@ for step in range(max_steps):
 
 # Access parameter history for analysis
 history = env.model_parameter_history
+
+# Plot parameter history
+env.plot_parameter_history([['x', 'y'], ['u']])
 ```
 
 **Note**: This library provides the RL environment only. The RL agent implementation is outside the scope of this module.

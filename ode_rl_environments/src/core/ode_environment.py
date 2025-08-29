@@ -34,7 +34,7 @@ class ODEEnvironment:
             observation_variables: List of parameter names to include in observations (example: ['x', 'y'])
             action_variables: List of parameter names that actions will modify (example: ['x', 'y'])
         """
-        self.initial_model = model # Keep a copy of the initial model
+        self.initial_model = model
         self.model = deepcopy(model)
         self.time_step = time_step
         self.max_steps = max_steps
@@ -53,7 +53,9 @@ class ODEEnvironment:
         
         # Parameter history tracking
         self.model_parameter_history = {}
-    
+
+        self.time_history = [self.time]
+
     def get_current_observation(self) -> np.ndarray:
         """
         Get current observation based on observation_variables configuration.
@@ -85,9 +87,10 @@ class ODEEnvironment:
     
     def reset(self) -> np.ndarray:
         """Reset to initial state."""
-        self.model = deepcopy(self.initial_model) # Restore initial model
+        self.model = deepcopy(self.initial_model)
         self.state = self.initial_state.copy()
         self.time = 0.0
+        self.time_history = [self.time]
         self.steps = 0
         
         # Initialize parameter history tracking
@@ -120,6 +123,9 @@ class ODEEnvironment:
         self.state = solution.y[:, -1]
         self.time += self.time_step
         self.steps += 1
+
+        # Record time history
+        self.time_history.append(self.time)
         
         # Get current observation
         next_obs = self.get_current_observation()
@@ -147,3 +153,31 @@ class ODEEnvironment:
     def close(self):
         """Close environment."""
         pass
+
+    def plot_parameter_history(self, parameter_lists: list):
+        """
+        Plot the history of specified model parameters - one window per parameter list.
+        
+        Example:
+            env.plot_parameter_history([['Ca', 'Cb'], ['vai', 'vbi']])
+        """
+        import matplotlib.pyplot as plt
+
+        for i, parameter_list in enumerate(parameter_lists):
+            # Create a new figure for each parameter list
+            plt.figure(figsize=(8, 5))
+            
+            for param in parameter_list:
+                if param in self.model_parameter_history:
+                    plt.plot(self.time_history, self.model_parameter_history[param], 
+                           label=param, linewidth=2)
+            
+            plt.xlabel("Time", fontsize=12)
+            plt.ylabel("Value", fontsize=12)
+            plt.title(f"{', '.join(parameter_list)}", fontsize=14, fontweight='bold')
+            plt.legend(fontsize=10)
+            plt.grid(True, alpha=0.3)
+            plt.tight_layout()
+        
+        # Show all figures
+        plt.show()

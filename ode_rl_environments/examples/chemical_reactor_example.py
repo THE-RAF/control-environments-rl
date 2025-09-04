@@ -52,29 +52,17 @@ print(f"Episode finished after {step + 1} steps with total reward: {total_reward
 
 # ============================================================================== #
 
-# Plot results using parameter history
-param_times = np.arange(len(list(env.model_parameter_history.values())[0])) * 0.1
+# Plot results using environment's plotting functionality
+env.plot_parameter_history([['Na', 'Nb', 'Nc'], ['vai', 'vbi', 'vci']])
+
+# Plot rewards separately
 reward_times = np.arange(len(rewards)) * 0.1
-
-plt.figure(figsize=(12, 4))
-
-plt.subplot(1, 2, 1)
-for param_name, history in env.model_parameter_history.items():
-    if param_name in ['Na', 'Nb', 'Nc']:
-        plt.plot(param_times, history, label=f'{param_name} (mol)', marker='o', markersize=3)
-plt.xlabel('Time (s)')
-plt.ylabel('Concentration (mol)')
-plt.title('Chemical Reactor - Inline RL Loop')
-plt.legend()
-plt.grid(True, alpha=0.3)
-
-plt.subplot(1, 2, 2)
+plt.figure(figsize=(8, 5))
 plt.plot(reward_times, rewards, 'r-', label='Reward', marker='o', markersize=3)
-plt.xlabel('Time (s)')
-plt.ylabel('Reward')
-plt.title('Reward Over Time')
-plt.legend()
+plt.xlabel('Time (s)', fontsize=12)
+plt.ylabel('Reward', fontsize=12)
+plt.title('Reward Over Time', fontsize=14, fontweight='bold')
+plt.legend(fontsize=10)
 plt.grid(True, alpha=0.3)
-
 plt.tight_layout()
 plt.show()

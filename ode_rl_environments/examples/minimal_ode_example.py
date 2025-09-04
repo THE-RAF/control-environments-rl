@@ -23,26 +23,15 @@ for step in range(15):
 
 # ============================================================================== #
 
-# Plot results
-times = np.arange(len(list(env.model_parameter_history.values())[0])) * 0.05
+# Plot results using environment's plotting functionality
+env.plot_parameter_history([['x', 'y']])
 
-plt.figure(figsize=(10, 3))
-
-plt.subplot(1, 2, 1)
-for param, history in env.model_parameter_history.items():
-    plt.plot(times, history, label=param, marker='o', markersize=2)
-plt.xlabel('Time')
-plt.ylabel('Value')
-plt.title('Simple ODE: dx/dt=y, dy/dt=x')
-plt.legend()
-plt.grid(True, alpha=0.3)
-
-plt.subplot(1, 2, 2)
+# Plot rewards separately
+plt.figure(figsize=(8, 5))
 plt.plot(np.arange(len(rewards)) * 0.05, rewards, 'r-', marker='o', markersize=2)
-plt.xlabel('Time')
-plt.ylabel('Reward')
-plt.title('Rewards')
+plt.xlabel('Time', fontsize=12)
+plt.ylabel('Reward', fontsize=12)
+plt.title('Rewards', fontsize=14, fontweight='bold')
 plt.grid(True, alpha=0.3)
-
 plt.tight_layout()
 plt.show()

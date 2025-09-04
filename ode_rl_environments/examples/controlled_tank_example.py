@@ -76,33 +76,16 @@ for step in range(100):
 
 # ============================================================================== #
 
-# Plot results
-times = np.arange(len(list(env.model_parameter_history.values())[0])) * 0.1
+# Plot results using environment's plotting functionality
+env.plot_parameter_history([['h', 'hSetpoint'], ['vi']])
 
-plt.figure(figsize=(12, 3))
-
-plt.subplot(1, 3, 1)
-plt.plot(times, env.model_parameter_history['h'], 'g-', label='Height', marker='o', markersize=2)
-plt.plot(times, env.model_parameter_history['hSetpoint'], 'r--', label='Setpoint', linewidth=2)
-plt.xlabel('Time')
-plt.ylabel('Height')
-plt.title('Tank Height vs Setpoint')
-plt.legend()
+# Plot rewards separately
+times = np.arange(len(rewards)) * 0.5
+plt.figure(figsize=(8, 5))
+plt.plot(times, rewards, 'r-', marker='o', markersize=2)
+plt.xlabel('Time', fontsize=12)
+plt.ylabel('Reward', fontsize=12)
+plt.title('Rewards', fontsize=14, fontweight='bold')
 plt.grid(True, alpha=0.3)
-
-plt.subplot(1, 3, 2)
-plt.plot(times, env.model_parameter_history['vi'], 'b-', label='Inlet Flow', marker='o', markersize=2)
-plt.xlabel('Time')
-plt.ylabel('Inlet Flow')
-plt.title('Control Input')
-plt.grid(True, alpha=0.3)
-
-plt.subplot(1, 3, 3)
-plt.plot(times[1:], rewards, 'r-', marker='o', markersize=2)
-plt.xlabel('Time')
-plt.ylabel('Reward')
-plt.title('Rewards')
-plt.grid(True, alpha=0.3)
-
 plt.tight_layout()
 plt.show()

@@ -4,7 +4,7 @@ ODE-based reinforcement learning environment implementation.
 import numpy as np
 from copy import deepcopy
 from typing import Dict, Callable, Optional, Tuple, List
-from scipy.integrate import solve_ivp
+from .integrators import integrate_step
 
 
 class ODEEnvironment:
@@ -106,27 +106,14 @@ class ODEEnvironment:
         # Apply action to model parameters
         self.apply_action(action)
         
-        # Choose integration method
-        if self.integration_method == 'EULER':
-            # Simple Euler integration: X_new = X + dt * f(X, t)
-            derivatives = self.model.step(self.state, self.time)
-            self.state = self.state + self.time_step * derivatives
-        else:
-            # Use scipy's solve_ivp for adaptive methods
-            # This solves: dX/dt = model.step(X, t) from time t to t+dt
-            # - fun: the ODE function that returns dX/dt given (t, X)
-            # - t_span: time interval to integrate over [t_start, t_end]
-            # - y0: initial state at t_start
-            # - method: numerical integration method (user-configurable)
-            solution = solve_ivp(
-                fun=lambda t, X: self.model.step(X, t),
-                t_span=(self.time, self.time + self.time_step),
-                y0=self.state,
-                method=self.integration_method
-            )
-            
-            # Extract the final state after integration
-            self.state = solution.y[:, -1]
+        # Integrate using the specified method
+        self.state = integrate_step(
+            method=self.integration_method,
+            ode_func=self.model.step,
+            state=self.state, 
+            time=self.time,
+            dt=self.time_step
+        )
         
         self.time += self.time_step
         self.steps += 1

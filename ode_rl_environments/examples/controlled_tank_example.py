@@ -19,7 +19,8 @@ env = ODEEnvironment(
     max_steps=1000,
     reward_function=height_tracking_reward,
     observation_variables=['m', 'h', 'hSetpoint'],
-    action_variables=['vi']
+    action_variables=['vi'],
+    integration_method='EULER'
 )
 
 # ============================================================================== #

@@ -27,8 +27,8 @@ def integrate_step(method: str, ode_func, state: np.ndarray, time: float, dt: fl
         # Basic forward Euler: X_new = X + dt * f(X, t)
         derivatives = ode_func(state, time)
         return state + dt * derivatives
-        
-    elif method == 'EULER_IMPROVED':
+
+    elif method == 'HEUN':
         # Heun's method (improved Euler): better accuracy, 2x cost
         k1 = ode_func(state, time)
         k2 = ode_func(state + dt * k1, time + dt)
@@ -70,8 +70,8 @@ def get_method_info(method: str) -> dict:
             'adaptive': False,
             'description': 'Basic explicit method, fastest but least accurate'
         },
-        'EULER_IMPROVED': {
-            'name': 'Improved Euler (Heun)',
+        'HEUN': {
+            'name': 'HEUN',
             'order': 2, 
             'cost': 2,
             'adaptive': False,
@@ -141,7 +141,7 @@ def list_available_methods() -> list:
     """List all available integration methods."""
     return [
         'EULER',
-        'EULER_IMPROVED', 
+        'HEUN',
         'EULER_MIDPOINT',
         'RK4',
         'RK45',
@@ -154,7 +154,7 @@ def list_available_methods() -> list:
 
 def get_fixed_step_methods() -> list:
     """Get list of fixed-step methods (predictable performance)."""
-    return ['EULER', 'EULER_IMPROVED', 'EULER_MIDPOINT', 'RK4']
+    return ['EULER', 'HEUN', 'EULER_MIDPOINT', 'RK4']
 
 
 def get_adaptive_methods() -> list:

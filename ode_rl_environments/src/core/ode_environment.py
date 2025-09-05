@@ -18,7 +18,7 @@ class ODEEnvironment:
         time_step: float = 0.01,
         max_steps: int = 1000,
         reward_function: Optional[Callable] = None,
-        integration_method: str = 'RK45',
+        integration_method: str = 'EULER',
         observation_variables: Optional[List[str]] = None,
         action_variables: Optional[List[str]] = None
     ):
@@ -30,7 +30,7 @@ class ODEEnvironment:
             time_step: Integration time step
             max_steps: Maximum steps per episode
             reward_function: Function (model_object) -> reward. Access state via model.parameters['var'].
-            integration_method: Scipy integration method ('RK45', 'RK23', 'Radau', 'BDF', 'LSODA')
+            integration_method: Scipy integration method ('EULER', 'HEUN', 'EULER_MIDPOINT', 'RK4', 'RK45', 'RK23', 'Radau', 'BDF', 'LSODA')
             observation_variables: List of parameter names to include in observations (example: ['x', 'y'])
             action_variables: List of parameter names that actions will modify (example: ['x', 'y'])
         """
